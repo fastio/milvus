@@ -1,0 +1,16 @@
+# Extra config to override default milvus.yaml (mounted into the standalone container).
+# DiskANN 必须打开 enableDisk，否则 QueryNode 无法加载/查询磁盘索引。
+queryNode:
+  enableDisk: true            # 允许加载并在磁盘索引上查询（默认 false）
+  # 让小数据也尽快 seal/flush/建索引，便于观测建索引阶段
+dataCoord:
+  segment:
+    sealProportion: 0.01      # 段达到 1% maxSize 即可 seal（小数据也能 flush）
+
+# 想要逐阶段链路时间，可把 trace 打开（需要外部 Jaeger/OTLP，可选）
+# trace:
+#   exporter: otlp
+#   sampleFraction: 1
+#   otlp:
+#     endpoint: "host.docker.internal:4317"
+#     method: grpc
